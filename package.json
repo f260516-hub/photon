@@ -1,0 +1,12 @@
+{
+  "name": "photon",
+  "version": "1.0.0",
+  "description": "Physically based Monte Carlo path tracer in plain JavaScript, rendering progressively in the browser on every CPU core",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "render": "node tools/render.js"
+  },
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}

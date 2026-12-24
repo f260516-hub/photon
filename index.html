@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photon: a path tracer in your browser</title>
+<meta name="description" content="A physically based Monte Carlo path tracer written from scratch in JavaScript. Global illumination, soft shadows, glass, metal and depth of field, rendered progressively on every CPU core.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Photon</h1>
+  <p>A physically based path tracer, written from scratch, running on every core of your CPU.</p>
+</header>
+<main>
+  <div class="view"><canvas id="c" width="480" height="480"></canvas></div>
+  <aside>
+    <label>Scene
+      <select id="scene">
+        <option value="cornell">Cornell box</option>
+        <option value="spheres">Field of spheres</option>
+        <option value="caustics">Glass and caustics</option>
+      </select>
+    </label>
+    <label>Resolution
+      <select id="res">
+        <option value="240">Draft</option>
+        <option value="480" selected>Normal</option>
+        <option value="720">High</option>
+      </select>
+    </label>
+    <label>Exposure <input id="exp" type="range" min="0.2" max="3" step="0.05" value="1"></label>
+    <div class="row"><button id="toggle">Pause</button><button id="save">Save PNG</button></div>
+    <dl>
+      <dt>Samples per pixel</dt><dd id="spp">0</dd>
+      <dt>Rays per second</dt><dd id="rps">-</dd>
+      <dt>Worker threads</dt><dd id="threads">-</dd>
+      <dt>Elapsed</dt><dd id="time">0 s</dd>
+    </dl>
+    <p class="note">The image starts noisy and gets cleaner as samples add up. That noise is the Monte Carlo estimate converging to the true lighting.</p>
+  </aside>
+</main>
+<footer>MIT licensed. <a href="https://github.com/f260516-hub/photon">Source on GitHub</a></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
